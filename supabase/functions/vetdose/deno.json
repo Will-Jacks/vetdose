@@ -1,0 +1,8 @@
+{
+  "imports": {
+    "express": "npm:express@4.22.3",
+    "cors": "npm:cors@2.8.6",
+    "decimal.js": "npm:decimal.js@10.6.0",
+    "@supabase/supabase-js": "npm:@supabase/supabase-js@2.120.0"
+  }
+}
