@@ -1,11 +1,15 @@
 import { useEffect, useState } from 'react';
 import { api } from '../services/api';
 import { navegar } from '../hooks/useRota';
+import { useBuscaFarmacos } from '../hooks/useBuscaFarmacos';
 import { IconeBusca, IconeEscudo } from '../components/Icones';
+import ListaFarmacos from '../components/ListaFarmacos';
 
 /**
- * Tela 1 – Busca de fármacos (UC01). O toque em um resultado abre a ficha (UC02).
- * Busca enquanto o usuário digita (com espera de 300 ms), a partir de 2 letras (RN11).
+ * Tela 1 – Busca de fármacos (UC01).
+ * Ao começar a busca, o hero recolhe e os resultados aparecem logo abaixo da
+ * caixa, sem rolagem; a caixa mostra "buscando…" e a quantidade encontrada.
+ * Enter abre a ficha do primeiro resultado; "Calcular" vai direto ao UC03.
  */
 export default function BuscaFarmaco({ classeInicial = '' }) {
   const [termo, setTermo] = useState('');
@@ -13,50 +17,47 @@ export default function BuscaFarmaco({ classeInicial = '' }) {
   const [especie, setEspecie] = useState('');
   const [classes, setClasses] = useState([]);
   const [especies, setEspecies] = useState([]);
-  const [estado, setEstado] = useState({ resultados: null, erro: null, carregando: false });
+  const { pronto, buscando, resultados, erro } = useBuscaFarmacos({ termo, classe, especie });
 
   useEffect(() => {
     api.listarClasses().then(setClasses).catch(() => {});
     api.listarEspecies().then(setEspecies).catch(() => {});
   }, []);
 
-  const pronto = termo.trim().length >= 2 || (termo.trim() === '' && classe);
-
-  useEffect(() => {
-    if (!pronto) return undefined;
-    let vivo = true;
-    const espera = setTimeout(() => {
-      setEstado((e) => ({ ...e, carregando: true }));
-      api.buscarFarmacos({ q: termo.trim(), classe, especie })
-        .then((resultados) => vivo && setEstado({ resultados, erro: null, carregando: false }))
-        .catch((erro) => vivo && setEstado({ resultados: null, erro, carregando: false }));
-    }, 300);
-    return () => { vivo = false; clearTimeout(espera); };
-  }, [termo, classe, especie, pronto]);
-
+  const ativo = termo.trim() !== '' || Boolean(classe) || Boolean(especie);
   const limpar = () => { setTermo(''); setClasse(''); setEspecie(''); };
-  // Sem termo válido, o resultado anterior deixa de valer (estado derivado, sem setState no efeito).
-  const { resultados, erro, carregando } = pronto ? estado : { resultados: null, erro: null, carregando: false };
+  const aoTeclar = (e) => {
+    if (e.key === 'Enter' && resultados?.length) navegar(`/farmaco/${resultados[0].id}`);
+    if (e.key === 'Escape') limpar();
+  };
+
+  let status = null;
+  if (buscando) status = <span className="status-busca buscando"><span className="spinner" aria-hidden="true" />buscando…</span>;
+  else if (resultados) status = <span className="status-busca">{resultados.length} resultado(s)</span>;
+  else if (termo.trim().length === 1) status = <span className="status-busca">mín. 2 letras</span>;
 
   return (
     <main>
-      <section className="hero">
+      <section className={`hero ${ativo ? 'compacto' : ''}`}>
         <div className="hero-content">
-          <div className="eyebrow"><span className="eyebrow-dot" /><span>GUIA FARMACOLÓGICO VETERINÁRIO</span></div>
-          <h1>
-            <span className="title-dark">Decisões mais rápidas.</span>
-            <span className="title-blue">Cuidados mais precisos.</span>
-          </h1>
-          <p className="hero-description">
-            Encontre informações farmacológicas e calcule doses com clareza
-            <br className="desktop-break" />&nbsp;durante sua rotina clínica.
-          </p>
+          <div className="hero-intro" aria-hidden={ativo}>
+            <div className="eyebrow"><span className="eyebrow-dot" /><span>GUIA FARMACOLÓGICO VETERINÁRIO</span></div>
+            <h1>
+              <span className="title-dark">Decisões mais rápidas.</span>
+              <span className="title-blue">Cuidados mais precisos.</span>
+            </h1>
+            <p className="hero-description">
+              Encontre informações farmacológicas e calcule doses com clareza
+              <br className="desktop-break" />&nbsp;durante sua rotina clínica.
+            </p>
+          </div>
 
           <div className="search-box">
             <IconeBusca size={27} />
-            <input type="search" value={termo} onChange={(e) => setTermo(e.target.value)} autoFocus
-              placeholder="Busque por medicamento ou princípio ativo..."
-              aria-label="Buscar medicamento ou princípio ativo" />
+            <input type="search" value={termo} onChange={(e) => setTermo(e.target.value)} onKeyDown={aoTeclar}
+              autoFocus placeholder="Busque por medicamento ou princípio ativo..."
+              aria-label="Buscar medicamento ou princípio ativo" aria-describedby="status-busca" />
+            <span id="status-busca" aria-live="polite">{status}</span>
           </div>
 
           <div className="filtros">
@@ -70,54 +71,25 @@ export default function BuscaFarmaco({ classeInicial = '' }) {
                   onClick={() => setClasse(classe === c ? '' : c)}>{c}</button>
               ))}
             </div>
+            {ativo && <button type="button" className="limpar" onClick={limpar}>Limpar</button>}
           </div>
 
-          <div className="disclaimer">
-            <IconeEscudo />
-            <span>Protótipo acadêmico para estudo; não substitui a bula nem a decisão do médico veterinário.</span>
-          </div>
+          {ativo && (
+            <div className="resultados-busca">
+              {!pronto && <p className="estado-vazio">Digite ao menos 2 letras ou escolha uma classe.</p>}
+              {erro && <p className="estado-vazio erro">{erro.message}</p>}
+              {resultados?.length === 0 && <p className="estado-vazio">Nenhum fármaco encontrado.</p>}
+              {resultados?.length > 0 && <ListaFarmacos farmacos={resultados} />}
+            </div>
+          )}
+
+          {!ativo && (
+            <div className="disclaimer">
+              <IconeEscudo />
+              <span>Protótipo acadêmico para estudo; não substitui a bula nem a decisão do médico veterinário.</span>
+            </div>
+          )}
         </div>
-      </section>
-
-      <section className="featured">
-        <div className="section-header">
-          <div>
-            <div className="section-label">RESULTADOS</div>
-            <h2>{classe ? `Classe: ${classe}` : 'Fármacos'}</h2>
-          </div>
-          {resultados && <span className="item-count">{resultados.length} resultado(s)</span>}
-        </div>
-
-        {!pronto && <p className="estado-vazio">Digite ao menos 2 letras ou escolha uma classe.</p>}
-        {carregando && <p className="estado-vazio">Buscando…</p>}
-        {erro && <p className="estado-vazio erro">{erro.message}</p>}
-        {resultados?.length === 0 && (
-          <div className="estado-vazio">
-            <p>Nenhum fármaco encontrado.</p>
-            <button type="button" className="botao" onClick={limpar}>Limpar filtros</button>
-          </div>
-        )}
-
-        <ul className="lista-farmacos">
-          {resultados?.map((f) => (
-            <li key={f.id}>
-              <button type="button" className="item-farmaco" onClick={() => navegar(`/farmaco/${f.id}`)}>
-                <div>
-                  <strong>{f.nome}</strong>
-                  <span>{f.classe} · {f.principioAtivo}</span>
-                  <div className="tags">
-                    {f.especies.map((e) => (
-                      <span key={e.codigo} className={`tag ${e.bloqueado ? 'toxica' : ''}`}>
-                        {e.bloqueado ? `Tóxico: ${e.nome}` : e.nome}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-                <span className="seta" aria-hidden="true">›</span>
-              </button>
-            </li>
-          ))}
-        </ul>
       </section>
     </main>
   );

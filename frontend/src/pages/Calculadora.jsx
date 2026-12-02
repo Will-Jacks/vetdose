@@ -7,6 +7,7 @@ import SeletorEspecie from '../components/SeletorEspecie';
 import AlertaToxicidade from '../components/AlertaToxicidade';
 import ResultadoDose, { AvisoLegal, DoseOculta } from '../components/ResultadoDose';
 import MensagemErro from '../components/MensagemErro';
+import SeletorFarmaco from '../components/SeletorFarmaco';
 import { IconeVoltar } from '../components/Icones';
 
 /** Posologia em mg/kg da espécie na ficha (para preencher o campo, RN05). */
@@ -22,7 +23,21 @@ const posologiaMgKg = (ficha, especie) =>
  *  - erro FARMACO_BLOQUEADO → bloqueio total, sem dose e sem continuar;
  *  - erro com `detalhes.campo` → mensagem no campo; os dados digitados ficam.
  */
-export default function Calculadora({ id, especieInicial = 'CAO' }) {
+export default function Calculadora({ id, especieInicial }) {
+  if (!id)
+    return (
+      <main className="pagina">
+        <header className="ficha-topo">
+          <h2>Calculadora de dose</h2>
+          <p>Dose por peso (mg/kg)</p>
+        </header>
+        <SeletorFarmaco />
+      </main>
+    );
+  return <FormularioDose id={id} especieInicial={especieInicial ?? 'CAO'} />;
+}
+
+function FormularioDose({ id, especieInicial }) {
   const carga = useCarregar(() => Promise.all([api.obterFicha(id), api.listarEspecies()]), [id]);
   const [form, setForm] = useState({ especie: especieInicial, racaId: '', peso: '', posologia: null, apresentacaoId: '' });
   const [ciente, setCiente] = useState(false);
@@ -75,7 +90,7 @@ export default function Calculadora({ id, especieInicial = 'CAO' }) {
       <button type="button" className="voltar" onClick={() => window.history.back()}><IconeVoltar /> Voltar</button>
       <header className="ficha-topo">
         <h2>Calculadora de dose</h2>
-        <p>{ficha.nome} ({ficha.classe}) · dose por peso (mg/kg)</p>
+        <p>{ficha.nome} ({ficha.classe}) · dose por peso (mg/kg) · <a href="#/calcular">trocar fármaco</a></p>
       </header>
 
       <form className="formulario" onSubmit={enviar} noValidate>

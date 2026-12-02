@@ -12,12 +12,12 @@ export default function App() {
 
   let pagina;
   if (tela === 'farmaco' && id) pagina = <FichaFarmaco key={id} id={id} especieInicial={especie} />;
-  else if (tela === 'calcular' && id) pagina = <Calculadora key={`${id}-${especie}`} id={id} especieInicial={especie} />;
+  else if (tela === 'calcular') pagina = <Calculadora key={`${id}-${especie}`} id={id} especieInicial={especie} />;
   else pagina = <BuscaFarmaco key={params.get('classe') ?? ''} classeInicial={params.get('classe') ?? ''} />;
 
   return (
     <div className="app">
-      <Cabecalho />
+      <Cabecalho tela={tela} />
       {pagina}
     </div>
   );

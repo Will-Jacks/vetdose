@@ -28,3 +28,13 @@ export function useRota() {
 export const navegar = (hash) => {
   window.location.hash = hash;
 };
+
+/**
+ * Abre a calculadora (UC03) com o fármaco de um resultado de busca, na
+ * primeira espécie em que ele não está bloqueado.
+ * @param {{ id: number, especies: { codigo: string, bloqueado: boolean }[] }} farmaco
+ */
+export function abrirCalculadora(farmaco) {
+  const especie = farmaco.especies.find((e) => !e.bloqueado)?.codigo ?? 'CAO';
+  navegar(`/calcular/${farmaco.id}?especie=${especie}`);
+}

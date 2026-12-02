@@ -584,39 +584,150 @@ input {
 }
 
 .item-farmaco {
-  width: 100%;
-  padding: 18px 20px;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  align-items: stretch;
   border: 1px solid var(--border);
   border-radius: 15px;
   background: var(--white);
-  color: var(--text);
-  text-align: left;
-  cursor: pointer;
+  overflow: hidden;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.item-farmaco:hover {
+.item-farmaco:hover,
+.item-farmaco:focus-within {
   border-color: #68bdd3;
   box-shadow: 0 6px 20px rgba(42, 99, 118, 0.06);
 }
 
-.item-farmaco strong {
-  display: block;
+.item-abrir {
+  flex: 1;
+  min-width: 0;
+  padding: 16px 20px;
+  display: grid;
+  gap: 2px;
+  background: none;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.item-abrir strong {
   font-size: 18px;
 }
 
-.item-farmaco > div > span {
+.item-abrir > span:not(.tags) {
   color: var(--muted);
   font-size: 14px;
 }
 
-.seta {
+.item-calcular {
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-left: 1px solid var(--border);
+  background: var(--blue-light);
+  color: var(--blue);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.item-calcular:hover {
+  background: var(--blue);
+  color: var(--white);
+}
+
+/* Busca ativa: o hero recolhe e os resultados ficam colados à caixa de busca */
+
+.hero-intro {
+  max-height: 600px;
+  overflow: hidden;
+  transition: max-height 0.3s ease, opacity 0.2s ease;
+}
+
+.hero.compacto {
+  min-height: auto;
+  padding-top: 28px;
+}
+
+.hero.compacto .hero-intro {
+  max-height: 0;
+  opacity: 0;
+}
+
+.status-busca {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   color: var(--muted);
-  font-size: 28px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.status-busca.buscando {
+  color: var(--blue);
+}
+
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: girar 0.7s linear infinite;
+}
+
+@keyframes girar {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation-duration: 2s; }
+  .hero-intro { transition: none; }
+}
+
+.limpar {
+  padding: 8px 4px;
+  background: none;
+  color: var(--blue);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.resultados-busca {
+  width: min(100%, 951px);
+  margin-top: 20px;
+}
+
+.resultados-busca .lista-farmacos {
+  margin-top: 0;
+}
+
+.nav-item.atual {
+  color: var(--blue);
+}
+
+.seletor-farmaco {
+  display: grid;
+  gap: 10px;
+}
+
+.seletor-farmaco label {
+  font-weight: 600;
+}
+
+.search-box.compacta {
+  height: 58px;
+}
+
+.search-box.compacta input {
+  font-size: 16px;
+}
+
+.ficha-topo a {
+  color: var(--blue);
+  font-weight: 600;
 }
 
 .tags {
@@ -1016,6 +1127,18 @@ input {
 }
 
 @media (max-width: 450px) {
+  .item-calcular {
+    padding: 0 14px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    font-size: 12px;
+  }
+
+  .search-box .status-busca {
+    font-size: 12px;
+  }
+
   .linha {
     grid-template-columns: 1fr;
   }
