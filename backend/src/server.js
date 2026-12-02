@@ -1,6 +1,14 @@
-import app from './app.js';
-import { setup } from './db.js';
-import { PORT } from './config.js';
+import { env } from './config/env.js';
+import { criarClienteSupabase } from './config/supabase.js';
+import { criarApp } from './app.js';
+import { FarmacoRepository } from './modules/farmacos/farmaco.repository.js';
+import { ContraindicacaoRepository } from './modules/seguranca/contraindicacao.repository.js';
 
-await setup();   // cria banco, tabelas e seed na primeira execução
-app.listen(PORT, () => console.log(`VetDose API em http://localhost:${PORT}/api/farmacos`));
+const supabase = criarClienteSupabase();
+const app = criarApp({
+  farmacoRepository: new FarmacoRepository(supabase),
+  contraindicacaoRepository: new ContraindicacaoRepository(supabase),
+  origem: env.origemFrontend,
+});
+
+app.listen(env.porta, () => console.log(`VetDose API em http://localhost:${env.porta}/api`));

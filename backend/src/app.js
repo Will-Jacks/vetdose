@@ -1,37 +1,33 @@
 import express from 'express';
 import cors from 'cors';
-import * as svc from './farmacos.js';
-import { RegraNegocioError, NaoEncontradoError } from './domain.js';
+import { errorHandler } from './errors/index.js';
+import { FarmacoService } from './modules/farmacos/farmaco.service.js';
+import { farmacoRoutes } from './modules/farmacos/farmaco.routes.js';
+import { ValidadorSeguranca } from './modules/seguranca/ValidadorSeguranca.js';
+import { CalculadoraService } from './modules/calculo/calculadora.service.js';
+import { calculoRoutes } from './modules/calculo/calculo.routes.js';
 
-const app = express();
-app.use(cors());
-app.use(express.json());
+/**
+ * Monta a aplicação Express com os repositórios recebidos (injeção de
+ * dependência): o servidor passa os repositórios do Supabase e os testes
+ * passam repositórios em memória, sem tocar no banco.
+ *
+ * @param {object} deps
+ * @param {import('./modules/farmacos/farmaco.repository.js').FarmacoRepository} deps.farmacoRepository
+ * @param {import('./modules/seguranca/contraindicacao.repository.js').ContraindicacaoRepository} deps.contraindicacaoRepository
+ * @param {string} [deps.origem]  origem permitida no CORS
+ */
+export function criarApp({ farmacoRepository, contraindicacaoRepository, origem = '*' }) {
+  const farmacoService = new FarmacoService(farmacoRepository);
+  const calculadora = new CalculadoraService(farmacoRepository, new ValidadorSeguranca(contraindicacaoRepository));
 
-const wrap = (fn) => (req, res, next) => fn(req, res).then((r) => res.json(r)).catch(next);
-const exigir = (body, campos) => {
-  const falta = campos.filter((c) => body?.[c] == null);
-  if (falta.length) throw new RegraNegocioError('REQ', `Campos obrigatórios ausentes: ${falta.join(', ')}.`);
-  return body;
-};
-const num = (v) => (v == null || v === '' ? null : Number(v));
-
-app.get('/api/farmacos', wrap(async (req) =>                      // UC06
-  svc.buscar({ q: req.query.q ?? '', classeId: num(req.query.classeId), especieId: num(req.query.especieId) })));
-app.get('/api/farmacos/:id', wrap(async (req) => svc.ficha(Number(req.params.id))));   // UC02
-app.get('/api/classes', wrap(async () => svc.classes()));
-app.get('/api/especies', wrap(async () => svc.especies()));
-
-app.post('/api/calculos/farmaco/dose', wrap(async (req) =>        // UC01 / UC03
-  svc.calcularDose(exigir(req.body, ['farmacoId', 'especie', 'peso', 'apresentacaoId', 'tipo']))));
-app.post('/api/calculos/farmaco/cri', wrap(async (req) =>         // UC04
-  svc.calcularCri(exigir(req.body, ['farmacoId', 'especie', 'peso', 'doseMcgKgH', 'concentracaoMcgMl', 'volumeBolsaMl', 'fluidoMlH']))));
-
-app.use((err, req, res, next) => {
-  if (err instanceof RegraNegocioError)
-    return res.status(err.regra === 'REQ' ? 400 : 422).json({ regra: err.regra, mensagem: err.message });
-  if (err instanceof NaoEncontradoError) return res.status(404).json({ mensagem: err.message });
-  console.error(err);
-  res.status(500).json({ mensagem: 'Erro interno do servidor.' });
-});
-
-export default app;
+  const app = express();
+  app.use(cors({ origin: origem }));
+  app.use(express.json());
+  app.get('/api/saude', (req, res) => res.json({ ok: true }));
+  app.use('/api', farmacoRoutes(farmacoService));
+  app.use('/api', calculoRoutes(calculadora));
+  app.use('/api', (req, res) => res.status(404).json({ erro: 'ROTA_INEXISTENTE', mensagem: 'Rota não encontrada.' }));
+  app.use(errorHandler);
+  return app;
+}
