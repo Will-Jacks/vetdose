@@ -1,5 +1,5 @@
 import { PesoInvalidoError } from '../../errors/index.js';
-import { paraDecimal } from '../../shared/decimal.js';
+import { br, paraDecimal } from '../../shared/decimal.js';
 
 /**
  * Paciente do cálculo: espécie, raça opcional e peso.
@@ -24,7 +24,7 @@ export class Paciente {
     if (kg.lte(0)) throw new PesoInvalidoError('O peso deve ser maior que zero.', faixa);
     if (kg.lt(especie.pesoMinKg) || kg.gt(especie.pesoMaxKg))
       throw new PesoInvalidoError(
-        `Peso fora da faixa aceita para ${especie.nome}: ${faixa.min} a ${faixa.max} kg.`, faixa);
+        `Peso fora da faixa aceita para ${especie.nome}: ${br(especie.pesoMinKg)} a ${br(especie.pesoMaxKg)} kg.`, faixa);
     this.especie = especie;
     this.raca = raca;
     this.pesoKg = kg;

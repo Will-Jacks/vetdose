@@ -144,6 +144,11 @@ export class FarmacoService {
     };
   }
 
+  /** Classes terapêuticas para os atalhos da busca. */
+  listarClasses() {
+    return this.repositorio.listarClasses();
+  }
+
   /** Espécies e raças para os seletores da interface. */
   async listarEspecies() {
     return (await this.repositorio.listarEspecies()).map((e) => e.toJSON());

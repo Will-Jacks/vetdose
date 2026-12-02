@@ -68,6 +68,13 @@ export class FarmacoRepository {
         .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR')) }));
   }
 
+  /** @returns {Promise<string[]>} nomes das classes terapêuticas, em ordem alfabética */
+  async listarClasses() {
+    const linhas = FarmacoRepository.verificar(await this.supabase
+      .from('classes_terapeuticas').select('nome').order('nome'));
+    return linhas.map((c) => c.nome);
+  }
+
   /** @param {string} codigo  CAO, GATO... @returns {Promise<Especie|null>} */
   async obterEspecie(codigo) {
     return (await this.listarEspecies()).find((e) => e.codigo === codigo) ?? null;

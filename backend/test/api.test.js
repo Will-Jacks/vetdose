@@ -25,6 +25,13 @@ describe('UC01 – Buscar Fármaco', () => {
   });
 });
 
+test('GET /api/classes e /api/especies alimentam os seletores', async () => {
+  expect((await request(app).get('/api/classes')).body).toContain('AINE');
+  const especies = (await request(app).get('/api/especies')).body;
+  expect(especies.map((e) => e.codigo)).toEqual(['CAO', 'GATO', 'EQUINO', 'SILVESTRE']);
+  expect(especies[0]).toMatchObject({ pesoMinKg: '0.5', pesoMaxKg: '90' });
+});
+
 describe('UC02 – Consultar Ficha do Fármaco', () => {
   test('ficha com apresentações ativas e blocos por espécie', async () => {
     const r = await request(app).get('/api/farmacos/1');

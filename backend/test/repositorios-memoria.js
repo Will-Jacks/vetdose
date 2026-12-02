@@ -75,6 +75,9 @@ export class FarmacoRepositoryMemoria {
   async obterEspecie(codigo) {
     return (await this.listarEspecies()).find((e) => e.codigo === codigo) ?? null;
   }
+  async listarClasses() {
+    return [...new Set(this.linhas.map((f) => f.classes_terapeuticas.nome))].sort();
+  }
 }
 
 /** Mesmo contrato de ContraindicacaoRepository. */

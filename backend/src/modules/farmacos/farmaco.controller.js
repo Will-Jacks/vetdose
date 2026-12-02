@@ -9,4 +9,5 @@ export const criarFarmacoController = (service) => ({
   buscar: rota((req) => service.buscar({ q: req.query.q, classe: req.query.classe, especie: req.query.especie })),
   ficha: rota((req) => service.obterFicha(req.params.id)),
   especies: rota(() => service.listarEspecies()),
+  classes: rota(() => service.listarClasses()),
 });
