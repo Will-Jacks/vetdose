@@ -4,7 +4,7 @@ Calculadora de doses e guia farmacológico veterinário.
 Projeto da disciplina **Programação Avançada – UFRN 2026.2** (Dr. Hertz Wilton de Castro Lins).
 Aluno: William Jackson Souza Simplicio.
 
-🌐 **Em produção:** https://will-jacks.github.io/vetdose/ (API: `https://lnxyxyifobitxujgtqyq.supabase.co/functions/v1/vetdose/api`)
+🌐 **Em produção:** https://vetdose-one.vercel.app (API: `https://lnxyxyifobitxujgtqyq.supabase.co/functions/v1/vetdose/api`)
 
 📄 **Documento de Requisitos (III Unidade):** [`docs/VetDose_Documento_de_Requisitos_v3.1.pdf`](docs/VetDose_Documento_de_Requisitos_v3.1.pdf)
 
@@ -104,7 +104,7 @@ Os testes não precisam do Supabase: usam repositórios em memória com o mesmo 
 Publicado sem servidor próprio:
 
 - **API:** Supabase Edge Function `vetdose` ([`supabase/functions/vetdose`](supabase/functions/vetdose)), que reaproveita o mesmo código do backend. Para publicar de novo: `SUPABASE_ACCESS_TOKEN=sbp_... ./scripts/deploy-edge-function.sh` (token em supabase.com/dashboard/account/tokens).
-- **Interface:** GitHub Pages, publicada pelo workflow [`pages.yml`](.github/workflows/pages.yml) a cada push na `main` (Settings → Pages → Source: GitHub Actions).
+- **Interface:** Vercel, projeto `vetdose` (pasta `frontend/`, framework Vite). O build usa `frontend/.env.production`, que aponta para a API. Para publicar de novo: `npx vercel deploy --prod` dentro de `frontend/`, ou conecte o repositório no painel da Vercel para publicar a cada push.
 
 ### Alternativa: Render
 
