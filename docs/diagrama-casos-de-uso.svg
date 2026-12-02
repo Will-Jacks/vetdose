@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 600" width="100%">
+<defs><marker id="aberta" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+<path d="M1 1 L11 6 L1 11" fill="none" stroke="#000" stroke-width="1.2"/></marker></defs>
+<rect width="760" height="600" fill="#fff"/>
+<rect x="200" y="12" width="410" height="578" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="405.0" y="32.0" font-family="Liberation Sans, Arial, sans-serif"  text-anchor="middle" font-weight="bold" font-size="13">VetDose</text>
+<ellipse cx="300" cy="85" rx="88" ry="26" fill="#fff" stroke="#000" stroke-width="1"/>
+<text x="300.0" y="82.5" font-family="Liberation Sans, Arial, sans-serif"  text-anchor="middle" font-size="10">UC01</text>
+<text x="300.0" y="95.5" font-family="Liberation Sans, Arial, sans-serif" font-size="11" text-anchor="middle" >Buscar Fármaco</text>
+<ellipse cx="300" cy="160" rx="88" ry="26" fill="#fff" stroke="#000" stroke-width="1"/>
+<text x="300.0" y="151.0" font-family="Liberation Sans, Arial, sans-serif"  text-anchor="middle" font-size="10">UC02</text>
+<text x="300.0" y="164.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11" text-anchor="middle" >Consultar Ficha</text>
+<text x="300.0" y="177.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11" text-anchor="middle" >do Fármaco</text>
+<ellipse cx="310" cy="292" rx="110" ry="46" fill="#fff" stroke="#000" stroke-width="1"/>
+<text x="310.0" y="270.0" font-family="Liberation Sans, Arial, sans-serif"  text-anchor="middle" font-size="10">UC03</text>
+<text x="310.0" y="283.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11" text-anchor="middle" >Calcular Dose</text>
+<text x="310.0" y="296.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11" text-anchor="middle" >por Peso (mg/kg)</text>
+<line x1="202.6" y1="302.0" x2="417.4" y2="302.0" stroke="#000" stroke-width="1" />
+<text x="310.0" y="315.0" font-family="Liberation Sans, Arial, sans-serif"  text-anchor="middle" font-size="9.5" font-style="italic">extension points</text>
+<text x="310.0" y="327.0" font-family="Liberation Sans, Arial, sans-serif"  text-anchor="middle" font-size="9.5">Silvestre sem posologia</text>
+<ellipse cx="522" cy="212" rx="82" ry="26" fill="#fff" stroke="#000" stroke-width="1"/>
+<text x="522.0" y="203.0" font-family="Liberation Sans, Arial, sans-serif"  text-anchor="middle" font-size="10">UC06</text>
+<text x="522.0" y="216.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11" text-anchor="middle" >Estimar Dose</text>
+<text x="522.0" y="229.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11" text-anchor="middle" >Alométrica</text>
+<ellipse cx="505" cy="380" rx="92" ry="26" fill="#fff" stroke="#000" stroke-width="1"/>
+<text x="505.0" y="371.0" font-family="Liberation Sans, Arial, sans-serif"  text-anchor="middle" font-size="10">UC05</text>
+<text x="505.0" y="384.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11" text-anchor="middle" >Verificar</text>
+<text x="505.0" y="397.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11" text-anchor="middle" >Contraindicações</text>
+<ellipse cx="310" cy="455" rx="100" ry="28" fill="#fff" stroke="#000" stroke-width="1"/>
+<text x="310.0" y="446.0" font-family="Liberation Sans, Arial, sans-serif"  text-anchor="middle" font-size="10">UC04</text>
+<text x="310.0" y="459.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11" text-anchor="middle" >Calcular Infusão</text>
+<text x="310.0" y="472.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11" text-anchor="middle" >Contínua (CRI)</text>
+<ellipse cx="505" cy="490" rx="90" ry="26" fill="#fff" stroke="#000" stroke-width="1"/>
+<text x="505.0" y="481.0" font-family="Liberation Sans, Arial, sans-serif"  text-anchor="middle" font-size="10">UC07</text>
+<text x="505.0" y="494.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11" text-anchor="middle" >Manter Fármacos</text>
+<text x="505.0" y="507.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11" text-anchor="middle" >e Posologias</text>
+<ellipse cx="505" cy="553" rx="90" ry="26" fill="#fff" stroke="#000" stroke-width="1"/>
+<text x="505.0" y="544.0" font-family="Liberation Sans, Arial, sans-serif"  text-anchor="middle" font-size="10">UC08</text>
+<text x="505.0" y="557.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11" text-anchor="middle" >Manter</text>
+<text x="505.0" y="570.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11" text-anchor="middle" >Contraindicações</text>
+<circle cx="60" cy="59" r="9" fill="#fff" stroke="#000"/>
+<line x1="60.0" y1="68.0" x2="60.0" y2="92.0" stroke="#000" stroke-width="1" />
+<line x1="45.0" y1="76.0" x2="75.0" y2="76.0" stroke="#000" stroke-width="1" />
+<line x1="60.0" y1="92.0" x2="48.0" y2="110.0" stroke="#000" stroke-width="1" />
+<line x1="60.0" y1="92.0" x2="72.0" y2="110.0" stroke="#000" stroke-width="1" />
+<text x="60.0" y="125.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11" text-anchor="middle" font-style="italic">Usuário Clínico</text>
+<text x="60.0" y="138.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11" text-anchor="middle" >{abstrato}</text>
+<circle cx="128" cy="214" r="9" fill="#fff" stroke="#000"/>
+<line x1="128.0" y1="223.0" x2="128.0" y2="247.0" stroke="#000" stroke-width="1" />
+<line x1="113.0" y1="231.0" x2="143.0" y2="231.0" stroke="#000" stroke-width="1" />
+<line x1="128.0" y1="247.0" x2="116.0" y2="265.0" stroke="#000" stroke-width="1" />
+<line x1="128.0" y1="247.0" x2="140.0" y2="265.0" stroke="#000" stroke-width="1" />
+<text x="128.0" y="280.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11" text-anchor="middle" >Estudante de</text>
+<text x="128.0" y="293.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11" text-anchor="middle" >Veterinária</text>
+<circle cx="128" cy="339" r="9" fill="#fff" stroke="#000"/>
+<line x1="128.0" y1="348.0" x2="128.0" y2="372.0" stroke="#000" stroke-width="1" />
+<line x1="113.0" y1="356.0" x2="143.0" y2="356.0" stroke="#000" stroke-width="1" />
+<line x1="128.0" y1="372.0" x2="116.0" y2="390.0" stroke="#000" stroke-width="1" />
+<line x1="128.0" y1="372.0" x2="140.0" y2="390.0" stroke="#000" stroke-width="1" />
+<text x="128.0" y="405.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11" text-anchor="middle" >Médico</text>
+<text x="128.0" y="418.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11" text-anchor="middle" >Veterinário</text>
+<circle cx="128" cy="459" r="9" fill="#fff" stroke="#000"/>
+<line x1="128.0" y1="468.0" x2="128.0" y2="492.0" stroke="#000" stroke-width="1" />
+<line x1="113.0" y1="476.0" x2="143.0" y2="476.0" stroke="#000" stroke-width="1" />
+<line x1="128.0" y1="492.0" x2="116.0" y2="510.0" stroke="#000" stroke-width="1" />
+<line x1="128.0" y1="492.0" x2="140.0" y2="510.0" stroke="#000" stroke-width="1" />
+<text x="128.0" y="525.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11" text-anchor="middle" >Auxiliar de</text>
+<text x="128.0" y="538.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11" text-anchor="middle" >Anestesia</text>
+<circle cx="700" cy="479" r="9" fill="#fff" stroke="#000"/>
+<line x1="700.0" y1="488.0" x2="700.0" y2="512.0" stroke="#000" stroke-width="1" />
+<line x1="685.0" y1="496.0" x2="715.0" y2="496.0" stroke="#000" stroke-width="1" />
+<line x1="700.0" y1="512.0" x2="688.0" y2="530.0" stroke="#000" stroke-width="1" />
+<line x1="700.0" y1="512.0" x2="712.0" y2="530.0" stroke="#000" stroke-width="1" />
+<text x="700.0" y="545.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11" text-anchor="middle" >Administrador</text>
+<text x="700.0" y="558.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11" text-anchor="middle" >do Guia</text>
+<polygon points="60,142 52,156 68,156" fill="#fff" stroke="#000"/>
+<line x1="60.0" y1="156.0" x2="60.0" y2="459.0" stroke="#000" stroke-width="1" />
+<line x1="60.0" y1="214.0" x2="119.0" y2="214.0" stroke="#000" stroke-width="1" />
+<line x1="60.0" y1="339.0" x2="119.0" y2="339.0" stroke="#000" stroke-width="1" />
+<line x1="60.0" y1="459.0" x2="119.0" y2="459.0" stroke="#000" stroke-width="1" />
+<line x1="75.0" y1="76.0" x2="212.8" y2="81.5" stroke="#000" stroke-width="1" />
+<line x1="75.0" y1="76.0" x2="245.4" y2="139.6" stroke="#000" stroke-width="1" />
+<line x1="143.0" y1="356.0" x2="228.9" y2="323.1" stroke="#000" stroke-width="1" />
+<line x1="143.0" y1="356.0" x2="267.3" y2="429.7" stroke="#000" stroke-width="1" />
+<line x1="143.0" y1="476.0" x2="218.8" y2="466.5" stroke="#000" stroke-width="1" />
+<line x1="685.0" y1="496.0" x2="594.4" y2="493.0" stroke="#000" stroke-width="1" />
+<line x1="685.0" y1="496.0" x2="565.7" y2="533.8" stroke="#000" stroke-width="1" />
+<line x1="384.8" y1="325.7" x2="456.2" y2="358.0" stroke="#000" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#aberta)"/>
+<text x="444.5" y="337.9" font-family="Liberation Sans, Arial, sans-serif"  text-anchor="middle" font-size="10">«include»</text>
+<line x1="368.9" y1="432.4" x2="450.5" y2="401.0" stroke="#000" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#aberta)"/>
+<text x="435.7" y="424.7" font-family="Liberation Sans, Arial, sans-serif"  text-anchor="middle" font-size="10">«include»</text>
+<line x1="469.2" y1="231.9" x2="391.7" y2="261.2" stroke="#000" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#aberta)"/>
+<text x="382.5" y="240.5" font-family="Liberation Sans, Arial, sans-serif"  text-anchor="middle" font-size="10">«extend»</text>
+<path d="M418 60 H588 L600 72 V136 H418 Z" fill="#fff" stroke="#000"/>
+<path d="M588 60 V72 H600" fill="none" stroke="#000"/>
+<text x="426" y="78" font-family="Liberation Sans, Arial, sans-serif" font-size="10" >Condição: {espécie silvestre</text>
+<text x="426" y="93" font-family="Liberation Sans, Arial, sans-serif" font-size="10" >sem posologia cadastrada}</text>
+<text x="426" y="108" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-style="italic">ponto de extensão:</text>
+<text x="426" y="123" font-family="Liberation Sans, Arial, sans-serif" font-size="10" >Silvestre sem posologia</text>
+<line x1="432.0" y1="136.0" x2="430.5" y2="246.5" stroke="#000" stroke-width="1" stroke-dasharray="2 3"/>
+</svg>
