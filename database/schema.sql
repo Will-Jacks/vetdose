@@ -85,6 +85,15 @@ create index if not exists idx_apresentacoes_farmaco    on apresentacoes (farmac
 
 -- RNF01: módulo clínico é de consulta livre (leitura pública);
 -- escrita só para usuários autenticados (Administrador do Guia, via Supabase Auth).
+-- Projetos novos do Supabase não concedem acesso automático às tabelas criadas
+-- pelo SQL Editor: sem estes GRANTs, a API devolve "permission denied".
+grant usage on schema public to anon, authenticated;
+grant select on especies, racas, classes_terapeuticas, farmacos, apresentacoes, posologias, contraindicacoes
+  to anon, authenticated;
+grant insert, update on especies, racas, classes_terapeuticas, farmacos, apresentacoes, posologias, contraindicacoes
+  to authenticated;
+grant usage on all sequences in schema public to authenticated;
+
 do $$
 declare t text;
 begin
