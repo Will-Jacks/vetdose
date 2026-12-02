@@ -23,6 +23,11 @@ describe('RN01 – Arredondador', () => {
   test('líquido < 1 mL arredonda a 0,05 mL (0,373 → 0,35)', () => {
     expect(Arredondador.arredondar(new Decimal('0.373'), liquido).arredondada.toFixed(2)).toBe('0.35');
   });
+  test('quantidade menor que meio passo não vira zero: sinaliza abaixoDoMinimo', () => {
+    const r = Arredondador.arredondar(new Decimal('0.015'), liquido);
+    expect(r.abaixoDoMinimo).toBe(true);
+    expect(Arredondador.arredondar(new Decimal('0.03'), liquido).abaixoDoMinimo).toBe(false); // vira 0,05
+  });
   test('comprimido arredonda à fração mínima e sinaliza desvio > 10%', () => {
     const r = Arredondador.arredondar(new Decimal('0.3'), comprimidoMeio);
     expect(r.arredondada.toFixed(2)).toBe('0.50');

@@ -129,6 +129,13 @@ describe('UC03 – Calcular Dose por Peso (inclui UC05)', () => {
     expect(r.body.quantidade).toMatchObject({ exata: '1.324', arredondada: '1.00', unidade: 'comprimido(s)',
                                               alteraMaisDe10: true });
   });
+  test('quantidade abaixo da menor unidade: sem "0,00 mL", com alerta (RN01)', async () => {
+    // ivermectina 0,006 mg/kg × 25 kg = 0,15 mg ÷ 10 mg/mL = 0,015 mL (< 0,05 mL)
+    const r = await calcular({ farmacoId: 5, especie: 'CAO', racaId: 5, peso: '25', apresentacaoId: 8 });
+    expect(r.body.dose.mg).toBe('0.15');
+    expect(r.body.quantidade).toMatchObject({ exata: '0.015', arredondada: null, abaixoDoMinimo: true });
+    expect(r.body.alertas.map((a) => a.tipo)).toContain('QUANTIDADE_ABAIXO_DO_MINIMO');
+  });
   test('mcg/mL convertido para mg/mL na conta (RN12)', async () => {
     const r = await calcular({ farmacoId: 4, especie: 'CAO', racaId: 5, peso: '20', apresentacaoId: 4 });
     expect(r.body.dose.mg).toBe('0.04');

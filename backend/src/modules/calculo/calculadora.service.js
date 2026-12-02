@@ -48,7 +48,8 @@ export class CalculadoraService {
    *  4. compara a posologia usada com a faixa ........... RN05 (super/subdosagem)
    *  5. sem "Estou ciente" para CONTRAINDICADO ou
    *     superdosagem, devolve CONFIRMACAO_PENDENTE ...... RN03, RN05
-   *  6. calcula a dose (A1), converte (A2) e arredonda .. RN01
+   *  6. calcula a dose (A1), converte (A2) e arredonda .. RN01 (se arredondaria
+   *     para zero, mostra só a exata e alerta)
    *  7. devolve dose, quantidade, fórmula, alertas e aviso legal (RN09, RN12)
    *
    * O UC05 roda antes da busca da posologia: um fármaco tóxico para a espécie
@@ -140,15 +141,21 @@ export class CalculadoraService {
     formula.push(apresentacao.ehComprimido
       ? `Comprimidos = ${br(doseMg, 2)} mg ÷ ${br(apresentacao.concentracao)} mg/un = ${br(q.exata, 3)}`
       : `Volume = ${br(doseMg, 2)} mg ÷ ${br(apresentacao.concentracaoMg)} mg/mL = ${br(q.exata, 3)} mL`);
-    formula.push(`Arredondado a ${br(q.arredondada, 2)} ${unidade} (passo ${br(q.passo)})`);
+    if (q.abaixoDoMinimo) {
+      formula.push(`Sem arredondamento: abaixo do passo mínimo de ${br(q.passo)} ${unidade}`);
+      alertas = Alerta.ordenar([...alertas, Alerta.quantidadeAbaixoDoMinimo(br(q.exata, 3), br(q.passo), unidade)]);
+    } else {
+      formula.push(`Arredondado a ${br(q.arredondada, 2)} ${unidade} (passo ${br(q.passo)})`);
+    }
 
     return new ResultadoDose({
       status: 'CALCULADO',
       contexto,
       alertas,
       dose: { mg: doseMg.toFixed(2) },
-      quantidade: { exata: q.exata.toFixed(3), arredondada: q.arredondada.toFixed(2), unidade,
-                    desvioPercentual: q.desvio.mul(100).toFixed(1), alteraMaisDe10: q.alteraMaisDe10 },
+      quantidade: { exata: q.exata.toFixed(3), arredondada: q.abaixoDoMinimo ? null : q.arredondada.toFixed(2), unidade,
+                    desvioPercentual: q.desvio.mul(100).toFixed(1),
+                    alteraMaisDe10: q.alteraMaisDe10 && !q.abaixoDoMinimo, abaixoDoMinimo: q.abaixoDoMinimo },
       formula,
     });
   }

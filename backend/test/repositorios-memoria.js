@@ -43,7 +43,7 @@ export const FARMACOS = [
                  pos(5, 1, '2', '5', { tipo: 'CRI', unidade: 'mcg/kg/h' })], contraindicacoes: [] },
   { id: 5, nome: 'Ivermectina', principio_ativo: 'ivermectina', ativo: true, classes_terapeuticas: { nome: 'Antiparasitário' },
     mecanismo_acao: null, indicacoes: null, fonte: PLUMB,
-    apresentacoes: [apr(5, 'Comprimido 0,068 mg', '0.068', 'mg/un', '1')],
+    apresentacoes: [apr(5, 'Comprimido 0,068 mg', '0.068', 'mg/un', '1'), apr(8, 'Solução 1% (10 mg/mL)', '10', 'mg/mL')],
     posologias: [pos(6, 1, '0.006', '0.006')],
     contraindicacoes: [contra(2, 1, 1, 'CONTRAINDICADO', 'Mutação MDR1: risco de neurotoxicidade.', 'Collie')] },
   { id: 6, nome: 'Paracetamol', principio_ativo: 'paracetamol', ativo: true, classes_terapeuticas: { nome: 'Analgésico' },

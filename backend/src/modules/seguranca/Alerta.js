@@ -24,7 +24,7 @@ export class Alerta {
    * @param {object} dados
    * @param {'BLOQUEIO'|'CONTRAINDICADO'|'CAUTELA'|'AVISO'} dados.gravidade
    * @param {string} dados.tipo  TOXICIDADE_ESPECIE, RESTRICAO_RACA, RACA_NAO_INFORMADA,
-   *                             SUPERDOSAGEM, SUBDOSAGEM
+   *                             SUPERDOSAGEM, SUBDOSAGEM, QUANTIDADE_ABAIXO_DO_MINIMO
    * @param {string} dados.mensagem
    * @param {string|null} [dados.fonte]
    * @param {boolean} [dados.exigeConfirmacao]  "Estou ciente" obrigatório (RN03, RN05)
@@ -60,6 +60,13 @@ export class Alerta {
   static subdosagem(usada, minima, unidade) {
     return new Alerta({ gravidade: 'AVISO', tipo: 'SUBDOSAGEM',
       mensagem: `Subdosagem: ${usada} ${unidade} está abaixo da mínima de referência (${minima} ${unidade}).` });
+  }
+
+  /** RN01 – quantidade menor que a menor unidade mensurável da apresentação. */
+  static quantidadeAbaixoDoMinimo(exata, passo, unidade) {
+    return new Alerta({ gravidade: 'CAUTELA', tipo: 'QUANTIDADE_ABAIXO_DO_MINIMO',
+      mensagem: `A quantidade (${exata} ${unidade}) é menor que a menor unidade mensurável (${passo} ${unidade}). ` +
+        'Use uma apresentação mais diluída ou de menor concentração.' });
   }
 
   get prioridade() {

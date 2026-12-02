@@ -31,7 +31,7 @@ export default function ResultadoDose({ resultado: r }) {
           <span className="sub">{r.via} · {r.frequencia}</span>
         </div>
         <div className="quantidade">
-          <strong>{br(q.arredondada)} {q.unidade}</strong>
+          <strong>{q.abaixoDoMinimo ? `${br(q.exata)} ${q.unidade} (exata)` : `${br(q.arredondada)} ${q.unidade}`}</strong>
           <span className="sub">{r.apresentacao.forma}</span>
         </div>
       </div>
