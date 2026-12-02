@@ -4,6 +4,8 @@ Calculadora de doses e guia farmacológico veterinário.
 Projeto da disciplina **Programação Avançada – UFRN 2026.2** (Dr. Hertz Wilton de Castro Lins).
 Aluno: William Jackson Souza Simplicio.
 
+📄 **Documento de Requisitos (III Unidade):** [`docs/VetDose_Documento_de_Requisitos_v3.1.pdf`](docs/VetDose_Documento_de_Requisitos_v3.1.pdf)
+
 > Protótipo acadêmico, sem uso clínico real. As posologias do seed são exemplos e devem ser
 > conferidas na literatura de referência (ex.: Plumb's Veterinary Drug Handbook).
 

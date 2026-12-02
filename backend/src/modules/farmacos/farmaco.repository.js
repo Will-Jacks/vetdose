@@ -5,7 +5,8 @@ import { Apresentacao } from './Apresentacao.js';
 import { Posologia } from './Posologia.js';
 import { Especie } from './Especie.js';
 
-const ativos = (linhas = []) => linhas.filter((l) => l.ativo);   // RN14
+/** Só registros ativos (RN14), na ordem de cadastro: o Supabase não garante a ordem das relações aninhadas. */
+const ativos = (linhas = []) => linhas.filter((l) => l.ativo).sort((a, b) => a.id - b.id);
 
 /**
  * Acesso às tabelas de fármacos e espécies no Supabase.
