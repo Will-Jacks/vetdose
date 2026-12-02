@@ -9,6 +9,19 @@ const app = criarApp({ farmacoRepository: new FarmacoRepositoryMemoria(),
 const calcular = (corpo) => request(app).post('/api/calculos/peso').send(corpo);
 const meloxicamCao = { farmacoId: 1, especie: 'CAO', racaId: 5, peso: '15', apresentacaoId: 1 };
 
+test('com o build do frontend, serve a interface fora de /api', async () => {
+  const fs = await import('node:fs'); const os = await import('node:os'); const path = await import('node:path');
+  const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'vetdose-dist-'));
+  fs.writeFileSync(path.join(pasta, 'index.html'), '<title>VetDose</title>');
+  const appProd = criarApp({ farmacoRepository: new FarmacoRepositoryMemoria(),
+    contraindicacaoRepository: new ContraindicacaoRepositoryMemoria(), frontend: pasta });
+  expect((await request(appProd).get('/')).text).toContain('VetDose');
+  expect((await request(appProd).get('/qualquer')).text).toContain('VetDose');
+  expect((await request(appProd).get('/api/nao-existe')).status).toBe(404);   // API continua respondendo JSON
+  expect((await request(appProd).get('/api/farmacos/1')).body.nome).toBe('Meloxicam');
+  fs.rmSync(pasta, { recursive: true });
+});
+
 describe('UC01 – Buscar Fármaco', () => {
   test('termo parcial, sem acento e sem diferenciar maiúsculas (RN11)', async () => {
     const r = await request(app).get('/api/farmacos').query({ q: 'SODICA' });

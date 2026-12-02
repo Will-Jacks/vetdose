@@ -9,6 +9,7 @@ const app = criarApp({
   farmacoRepository: new FarmacoRepository(supabase),
   contraindicacaoRepository: new ContraindicacaoRepository(supabase),
   origem: env.origemFrontend,
+  frontend: env.pastaFrontend,
 });
 
-app.listen(env.porta, () => console.log(`VetDose API em http://localhost:${env.porta}/api`));
+app.listen(env.porta, () => console.log(`VetDose em http://localhost:${env.porta} (API em /api)`));

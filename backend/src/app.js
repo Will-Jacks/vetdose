@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import express from 'express';
 import cors from 'cors';
 import { errorHandler } from './errors/index.js';
@@ -16,8 +18,10 @@ import { calculoRoutes } from './modules/calculo/calculo.routes.js';
  * @param {import('./modules/farmacos/farmaco.repository.js').FarmacoRepository} deps.farmacoRepository
  * @param {import('./modules/seguranca/contraindicacao.repository.js').ContraindicacaoRepository} deps.contraindicacaoRepository
  * @param {string} [deps.origem]  origem permitida no CORS
+ * @param {string|null} [deps.frontend]  pasta do build do React (frontend/dist). Em
+ *   produção a mesma aplicação serve a API em /api e a interface no resto do site.
  */
-export function criarApp({ farmacoRepository, contraindicacaoRepository, origem = '*' }) {
+export function criarApp({ farmacoRepository, contraindicacaoRepository, origem = '*', frontend = null }) {
   const farmacoService = new FarmacoService(farmacoRepository);
   const calculadora = new CalculadoraService(farmacoRepository, new ValidadorSeguranca(contraindicacaoRepository));
 
@@ -29,5 +33,11 @@ export function criarApp({ farmacoRepository, contraindicacaoRepository, origem 
   app.use('/api', calculoRoutes(calculadora));
   app.use('/api', (req, res) => res.status(404).json({ erro: 'ROTA_INEXISTENTE', mensagem: 'Rota não encontrada.' }));
   app.use(errorHandler);
+
+  if (frontend && fs.existsSync(path.join(frontend, 'index.html'))) {
+    app.use(express.static(frontend, { maxAge: '1h', index: 'index.html' }));
+    // A interface usa rotas por hash (#/farmaco/1): qualquer outro caminho devolve o index.
+    app.get('*', (req, res) => res.sendFile(path.join(frontend, 'index.html')));
+  }
   return app;
 }

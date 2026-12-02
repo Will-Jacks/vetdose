@@ -97,6 +97,29 @@ npm test
 
 Os testes não precisam do Supabase: usam repositórios em memória com o mesmo contrato dos repositórios reais.
 
+## Deploy em produção (Render)
+
+O projeto sobe como **um único serviço web**: o Express serve a API em `/api` e o build do React no resto do site. A configuração está em [`render.yaml`](render.yaml).
+
+1. Crie uma conta em [render.com](https://render.com) entrando com o GitHub.
+2. **New → Blueprint** e escolha o repositório `vetdose`.
+3. Informe `SUPABASE_URL` e `SUPABASE_ANON_KEY` quando o Render pedir.
+4. Clique em **Apply**. O build leva alguns minutos; a URL fica no formato `https://vetdose.onrender.com`.
+
+No plano gratuito, o serviço "dorme" após 15 minutos sem acesso; a primeira visita depois disso demora cerca de 1 minuto. Abra o link antes de apresentar.
+
+Para testar o modo de produção localmente:
+
+```bash
+npm run build --prefix frontend
+```
+
+```bash
+node backend/src/server.js
+```
+
+e abra `http://localhost:3001`.
+
 ## API
 
 | Método | Rota | Caso de uso |
